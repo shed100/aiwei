@@ -14,13 +14,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.12", "3.13"]
+        python: ["3.10", "3.12", "3.14"]
         include:
+          # 最新的 Ubuntu 已经没有 3.8 和 3.9，最低支持版本放在 22.04 上测。
           - os: ubuntu-22.04
             python: "3.8"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
@@ -29,7 +30,7 @@ jobs:
     # 用本仓库自己的 Action 检查本仓库的中文文档。
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: ./
         with:
           paths: README.md skills examples/human.md
