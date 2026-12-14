@@ -1,0 +1,15 @@
+{
+  "name": "aiwei",
+  "description": "aiwei：检查中文文本里 AI 味的技能。",
+  "owner": {
+    "name": "shed100"
+  },
+  "plugins": [
+    {
+      "name": "aiwei",
+      "source": "./",
+      "description": "检查并修改中文文本里的 AI 味：套话、空洞大词、模板句式、客服腔和格式痕迹。",
+      "version": "0.1.0"
+    }
+  ]
+}

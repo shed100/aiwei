@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiwei"
+version = "0.1.0"
+description = "检查中文文本里的 AI 味：套话、空洞大词、模板句式、客服腔和格式痕迹。A deterministic linter for AI-sounding Chinese prose."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "shed100" }]
+keywords = ["chinese", "writing", "lint", "linter", "ai-writing", "中文", "写作"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/shed100/aiwei"
+Issues = "https://github.com/shed100/aiwei/issues"
+
+[project.scripts]
+aiwei = "aiwei:main"
+
+# 唯一的源文件放在技能目录里，这样技能可以单独复制使用，pip 包也用同一份代码。
+[tool.setuptools]
+py-modules = ["aiwei"]
+package-dir = { "" = "skills/aiwei/scripts" }

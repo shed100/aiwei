@@ -1,0 +1,43 @@
+name: aiwei
+description: 检查仓库里中文文档的 AI 味，在 PR 的改动行上直接标出问题。
+author: shed100
+branding:
+  icon: feather
+  color: orange
+
+inputs:
+  paths:
+    description: 要检查的文件或目录，空格分隔
+    default: "."
+  fail-above:
+    description: 任一文件的 AI 味指数超过这个分数时让检查失败（0-100）
+    default: "60"
+  disable:
+    description: 要关闭的规则或类别，逗号分隔
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Check AI-sounding Chinese prose
+      shell: bash
+      env:
+        AIWEI_PATHS: ${{ inputs.paths }}
+        AIWEI_FAIL_ABOVE: ${{ inputs.fail-above }}
+        AIWEI_DISABLE: ${{ inputs.disable }}
+      run: |
+        python_bin=""
+        for candidate in python3 python; do
+          if "$candidate" -c "import sys; sys.exit(sys.version_info < (3, 8))" >/dev/null 2>&1; then
+            python_bin="$candidate"
+            break
+          fi
+        done
+        if [ -z "$python_bin" ]; then
+          echo "::error title=aiwei::找不到 Python 3.8 或更高版本，请先用 actions/setup-python 安装。"
+          exit 2
+        fi
+        args=(--format github --fail-above "$AIWEI_FAIL_ABOVE")
+        if [ -n "$AIWEI_DISABLE" ]; then args+=(--disable "$AIWEI_DISABLE"); fi
+        read -r -a paths <<< "$AIWEI_PATHS"
+        "$python_bin" "$GITHUB_ACTION_PATH/skills/aiwei/scripts/aiwei.py" "${args[@]}" "${paths[@]}"

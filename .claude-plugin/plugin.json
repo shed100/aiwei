@@ -1,0 +1,12 @@
+{
+  "name": "aiwei",
+  "version": "0.1.0",
+  "description": "检查并修改中文文本里的 AI 味：套话、空洞大词、模板句式、客服腔和格式痕迹。",
+  "author": {
+    "name": "shed100"
+  },
+  "homepage": "https://github.com/shed100/aiwei",
+  "repository": "https://github.com/shed100/aiwei",
+  "license": "MIT",
+  "keywords": ["chinese", "writing", "lint", "ai-writing", "中文"]
+}
