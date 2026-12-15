@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aiwei：检查中文文本里的 AI 味。
+"""aiwei：中文文档写作风格检查器。
 
 按固定规则找出套话、空洞大词、模板句式、客服腔和格式痕迹，并给出 0-100 的
 AI 味指数。同样的输入总是得到同样的结果。只需要 Python 3.8+ 标准库。
@@ -891,7 +891,7 @@ def _configure_output() -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="aiwei",
-        description="检查中文文本里的 AI 味：套话、空洞大词、模板句式、客服腔和格式痕迹。",
+        description="中文文档写作风格检查器：Markdown 排版痕迹、套话和模板句式。",
         epilog="退出码：0 正常；1 有文件超过 --fail-above；2 参数错误或文件读取失败。",
     )
     parser.add_argument("paths", nargs="*", help="要检查的文件或目录；用 - 从标准输入读取")

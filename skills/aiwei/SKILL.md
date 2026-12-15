@@ -1,6 +1,6 @@
 ---
 name: aiwei
-description: 检查并修改中文文本里的“AI 味”：套话开头和结尾、空洞大词、互联网黑话、模板句式、客服腔、加粗和破折号过多等格式痕迹。用户要求“去 AI 味”“改得像人写的”“检查中文文风”，或者你刚写完一篇较长的中文文章、文档、README、公众号稿时使用。Checks and removes AI-sounding patterns in Chinese prose with a deterministic rule-based linter.
+description: 检查并修改中文文档里的模型腔：加粗和列表过多、破折号、套话开头和结尾、客服腔、模板句式。用户要求“去 AI 味”“改得像人写的”“检查中文文风”，或者你刚写完一篇较长的中文文章、文档、README、公众号稿时使用。它擅长排版痕迹，对用词自然的文字判断力有限。Checks Chinese Markdown for formatting tics and stock phrases with a deterministic linter.
 ---
 
 # aiwei：检查中文里的 AI 味

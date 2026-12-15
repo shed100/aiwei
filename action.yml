@@ -1,5 +1,5 @@
 name: aiwei
-description: 检查仓库里中文文档的 AI 味，在 PR 的改动行上直接标出问题。
+description: 检查仓库里中文文档的排版痕迹和套话，在 PR 的改动行上直接标出问题。
 author: shed100
 branding:
   icon: feather
@@ -10,7 +10,7 @@ inputs:
     description: 要检查的文件或目录，空格分隔
     default: "."
   fail-above:
-    description: 任一文件的 AI 味指数超过这个分数时让检查失败（0-100）
+    description: 任一文件的指数超过这个分数时让检查失败（0-100）
     default: "60"
   disable:
     description: 要关闭的规则或类别，逗号分隔

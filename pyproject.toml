@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aiwei"
 version = "0.1.0"
-description = "检查中文文本里的 AI 味：套话、空洞大词、模板句式、客服腔和格式痕迹。A deterministic linter for AI-sounding Chinese prose."
+description = "中文文档的写作风格检查器：找出 Markdown 排版痕迹和常见套话。A deterministic style linter for Chinese Markdown docs."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
