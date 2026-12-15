@@ -2,7 +2,9 @@
 
 检查中文文本里的 AI 味。
 
-aiwei 按一套固定规则，找出中文里的套话、空洞大词、模板句式、客服腔和格式痕迹，给出 0–100 的 AI 味指数，并说明每一处该怎么改。同样的输入总是得到同样的结果，所以它可以放进 CI，也可以给 AI 写作工具当检查器：AI 改一遍，aiwei 查一遍，直到分数降下来。
+aiwei 按一套固定规则，找出中文里的套话、空洞大词、模板句式、客服腔，以及 Markdown 里的排版痕迹（加粗太密、`- **标签：**` 式列表、破折号和表情符号），给出 0–100 的指数，并说明每一处该怎么改。同样的输入总是得到同样的结果，所以它可以放进 CI，也可以给 AI 写作工具当检查器。
+
+**状态：早期版本（v0.1）。** 盲测显示它抓得到常见的排版痕迹，但抓不到用词自然的 AI 文字，详见[评测](#评测)。把它当作写作风格检查器，不要当作 AI 检测器。
 
 ```text
 $ aiwei examples/ai.md examples/human.md
@@ -18,7 +20,7 @@ examples/ai.md  AI 味 100/100 浓重（492 字符，24 处）
 examples/human.md  AI 味 0/100 清爽（411 字符，0 处）
 ```
 
-[examples/ai.md](examples/ai.md) 和 [examples/human.md](examples/human.md) 写的是同一件事，一篇是典型的模型腔，一篇是平实的写法。两篇都是为演示编写的。
+[examples/ai.md](examples/ai.md) 和 [examples/human.md](examples/human.md) 写的是同一件事，一篇是典型的模型腔，一篇是平实的写法。两篇都是为演示专门编写的，所以分数很极端，不代表真实文章的分布，真实情况见[评测](#评测)。
 
 ## 和 Humanizer-zh 这类技能有什么不同
 
@@ -155,6 +157,29 @@ AI 味指数由每千字符的加权命中数换算而来：
 
 注释里写规则名或类别名，多个用逗号分隔；不写表示全部规则。
 
+## 评测
+
+2026 年 12 月做过一次盲测。规则写完之后，才去找样本：
+
+- 真人文本 13 篇：2022 年前后的中文技术文档（ES6 教程、技术周刊等）。
+- AI 文本 20 篇：由一个没看过规则的 AI 代理，按默认文风写成的公众号文章、博客、README 等。
+
+| 阈值 | 真人被误报 | AI 被检出 |
+| --- | --- | --- |
+| 10 分以上 | 1/13 | 17/20 |
+| 20 分以上 | 0/13 | 13/20 |
+| 40 分以上 | 0/13 | 9/20 |
+| 60 分以上 | 0/13 | 6/20 |
+
+结论：
+
+- 误报很少。真人文本基本都是 0 分。
+- 漏检不少。`--fail-above 40` 只能抓到不到一半的 AI 文本。
+- 检出主要来自排版规则（`- **标签：**` 列表和加粗）。写套话的规则，比如 `在当今时代`、`赋能`，在新一代模型的文字里很少触发。用词自然的连续段落，aiwei 基本判断不出来。
+- 样本量小，真人样本只有技术文档，体裁偏窄。这些数字只能当参考。
+
+之后的计划是读这批 AI 文字，找出真正常见的句式来改规则，再用同样的方法复测。
+
 ## 它做不到什么
 
 - 它不判断文章是不是 AI 写的。人写的稿子也会命中规则，AI 写的稿子也可能得零分。请不要用这个分数去评判别人有没有用 AI。
@@ -173,7 +198,7 @@ python -m unittest discover -s tests
 
 ## English
 
-aiwei is a deterministic linter for AI-sounding Chinese prose. It flags stock openings and closings, empty buzzwords, corporate jargon, template sentence patterns, chatbot leftovers and formatting tics such as dense bold text or em dashes, then scores each file from 0 to 100. It needs only the Python 3.8+ standard library, works offline, and ships as a CLI, a GitHub Action and an Agent Skill. The score measures writing style. It does not detect whether a text was written by AI.
+aiwei is a deterministic linter for AI-sounding Chinese prose. It flags stock openings and closings, empty buzzwords, corporate jargon, template sentence patterns, chatbot leftovers and formatting tics such as dense bold text or em dashes, then scores each file from 0 to 100. It needs only the Python 3.8+ standard library, works offline, and ships as a CLI, a GitHub Action and an Agent Skill. The score measures writing style. It does not detect whether a text was written by AI. This is an early version: in a blind test it caught 9 of 20 AI-written samples at a threshold of 40 with no false positives on 13 human-written docs, and most hits came from Markdown formatting rules rather than phrase rules.
 
 ## 许可证
 
